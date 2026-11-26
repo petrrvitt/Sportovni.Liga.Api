@@ -1,0 +1,10 @@
+﻿using Sportovni.Liga.Api.Entities;
+
+namespace Sportovni.Liga.Api.Repositories
+{
+    public interface ITeamRepository
+    {
+        Task<List<Team>> GetAllAsync();
+        Task<Team?> GetByIdAsync(int id);
+    }
+}

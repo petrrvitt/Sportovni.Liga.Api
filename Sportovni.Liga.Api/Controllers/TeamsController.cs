@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Sportovni.Liga.Api.Entities;
+using Sportovni.Liga.Api.Services;
 
 namespace Sportovni.Liga.Api.Controllers
 {
@@ -7,30 +8,28 @@ namespace Sportovni.Liga.Api.Controllers
     [Route("api/teams")]
     public class TeamsController : ControllerBase
     {
-        private static readonly List<Team> _teams = new List<Team>
+        private readonly TeamService _service;
+
+        public TeamsController(TeamService service)
         {
-            new Team {Id = 0, Name = "Florbal Hradec Králové"},
-            new Team {Id = 1, Name = "FBC Dobruška"},
-            new Team {Id = 2, Name = "FbK Kostelc nad Orlicí"}
-        };
+            _service = service;
+        }
 
         [HttpGet]
-        public ActionResult<List<Team>> GetAll()
+        public async Task<ActionResult<List<Team>>> GetAll()
         {
-            return Ok(_teams);
+            List<Team> teams = await _service.GetAllAsync();
+            return Ok(teams);
         }
 
         [HttpGet("{id}")]
-        public ActionResult<Team> GetById(int id)
+        public async Task<ActionResult<Team>> GetById(int id)
         {
-            foreach (var a in _teams)
-            {
-                if (a.Id == id)
-                {
-                    return Ok(a); // povedlo se najít, vrátím 200
-                }
-            }
-            return NotFound();
+            Team? team = await _service.GetByIdAsync(id);
+
+            if (team is null)
+                return NotFound(); // 404
+            return Ok(team);
         }
     }
 }

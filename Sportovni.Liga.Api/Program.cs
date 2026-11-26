@@ -1,4 +1,6 @@
 using Scalar.AspNetCore;
+using Sportovni.Liga.Api.Repositories;
+using Sportovni.Liga.Api.Services;
 
 // REGISTRACE SLUŽEB = DEPENDENCY INJECTION KONTEJNER
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +10,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers(); // najde všechny kontrolery
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi(); // vygeneruje popis API
+
+builder.Services.AddSingleton<ITeamRepository, InMemoryTeamRepository>();
+builder.Services.AddScoped<TeamService>();
 
 var app = builder.Build();
 
