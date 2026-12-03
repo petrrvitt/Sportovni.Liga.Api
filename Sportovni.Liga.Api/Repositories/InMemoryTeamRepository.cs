@@ -27,5 +27,38 @@ namespace Sportovni.Liga.Api.Repositories
             }
             return null;
         }
+
+        public Task<bool> DeleteAsync(int id)
+        {
+            Team? found = null;
+            foreach (Team t in _teams)
+            {
+                if (t.Id == id)
+                {
+                    found = t;
+                    break;
+                }
+            }
+
+            if (found is null)
+                return Task.FromResult(false);
+
+            _teams.Remove(found);
+            return Task.FromResult(true);
+        }
+
+        public Task<Team> AddAsync(Team team)
+        {
+            int maxId = 0;
+            foreach (Team t in _teams)
+            {
+                if (t.Id > maxId)
+                    maxId = t.Id;
+            }
+
+            team.Id = maxId + 1;
+            _teams.Add(team);
+            return Task.FromResult(team);
+        }
     }
 }

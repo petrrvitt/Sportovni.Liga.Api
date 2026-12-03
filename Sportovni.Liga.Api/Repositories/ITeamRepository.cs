@@ -6,5 +6,7 @@ namespace Sportovni.Liga.Api.Repositories
     {
         Task<List<Team>> GetAllAsync();
         Task<Team?> GetByIdAsync(int id);
+        Task<bool> DeleteAsync(int id);
+        Task<Team> AddAsync(Team team);
     }
 }
