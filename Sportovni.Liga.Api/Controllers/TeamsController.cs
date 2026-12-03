@@ -45,10 +45,35 @@ namespace Sportovni.Liga.Api.Controllers
         [HttpPost]
         public async Task<ActionResult<Team>> Create(CreateTeamDto dto)
         {
-            Team created = await _service.CreateAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            try
+            {
+                Team created = await _service.CreateAsync(dto);
+                return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message); // 400
+            }
         }
 
+
+        [HttpPut("{id}")]
+        public async Task<ActionResult<Team>> Update(int id, UpdateTeamDto dto)
+        {
+            try
+            {
+                Team? updated = await _service.UpdateAsync(id, dto);
+
+                if (updated is null)
+                    return NotFound(); // 404
+
+                return Ok(updated); // 200 + upravený tým
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message); // 400
+            }
+        }
 
     }
 }

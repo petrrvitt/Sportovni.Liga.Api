@@ -60,5 +60,25 @@ namespace Sportovni.Liga.Api.Repositories
             _teams.Add(team);
             return Task.FromResult(team);
         }
+        public Task<Team?> UpdateAsync(int id, Team team)
+        {
+            Team? existing = null;
+
+            foreach (Team t in _teams)
+            {
+                if (t.Id == id)
+                {
+                    existing = t;
+                    break;
+                }
+            }
+
+            if (existing is null)
+                return Task.FromResult<Team?>(null);
+
+            existing.Name = team.Name;
+
+            return Task.FromResult<Team?>(existing);
+        }
     }
 }

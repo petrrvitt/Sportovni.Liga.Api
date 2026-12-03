@@ -1,16 +1,65 @@
-@Sportovni.Liga.Api_HostAddress = http://localhost:5203
 
-GET {{Sportovni.Liga.Api_HostAddress}}/api/teams
-Accept: application/json
+@host = https://localhost:7123
 
-###
+### Načtení všech týmů -> 200
+GET {{host}}/api/teams
 
-@id=1
-GET {{Sportovni.Liga.Api_HostAddress}}/api/teams/{{id}}
+### Načtení existujícího týmu -> 200
+GET {{host}}/api/teams/1
 
-###
+### Načtení neexistujícího týmu -> 404
+GET {{host}}/api/teams/99
 
-@id=4
-GET {{Sportovni.Liga.Api_HostAddress}}/api/teams/{{id}}
+### Smazání existujícího týmu -> 204
+DELETE {{host}}/api/teams/2
 
-###
+### Smazání neexistujícího týmu -> 404
+DELETE {{host}}/api/teams/99
+
+### Přidání platného týmu -> 201
+POST {{host}}/api/teams
+Content-Type: application/json
+
+{
+  "name": "Florbal Rychnov"
+}
+
+### Přidání týmu s duplicitním názvem -> 400
+POST {{host}}/api/teams
+Content-Type: application/json
+
+{
+  "name": "FBC Dobruška"
+}
+
+### Přidání týmu s prázdným názvem -> 400
+POST {{host}}/api/teams
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+### Úprava existujícího týmu -> 200
+PUT {{host}}/api/teams/1
+Content-Type: application/json
+
+{
+  "name": "FBC Dobruška U21"
+}
+
+### Úprava neexistujícího týmu -> 404
+PUT {{host}}/api/teams/99
+Content-Type: application/json
+
+{
+  "name": "Nový tým"
+}
+
+### Úprava týmu na již existující název -> 400
+PUT {{host}}/api/teams/1
+Content-Type: application/json
+
+{
+  "name": "Florbal Hradec Králové"
+}
